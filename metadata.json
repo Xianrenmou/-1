@@ -1,0 +1,6 @@
+{
+  "name": "灯下请示 · 掷筊",
+  "description": "静坐灯下，一问数掷。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

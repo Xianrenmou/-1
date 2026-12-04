@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#100e0b" />
+    <title>灯下请示 · 掷筊</title>
+    <meta name="description" content="静坐灯下，一问数掷。" />
+    <meta property="og:title" content="灯下请示 · 掷筊" />
+    <meta property="og:description" content="静坐灯下，一问数掷。" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <!--
+      给 Codex：接入闲人机
+      1. 从哪里接：
+         - 一轮问事结束后生成并保存记录集中于 src/App.tsx 的 commitCompletedAskRecord(completedSession)
+           （底层规范化与去重由 src/utils/divinationEngine.ts 的 finalizeAndSaveAskRecord 完成）。
+         - 运行时机：首掷圣筊/阴筊结束、笑筊补问第二掷结束、或首掷笑筊后点「结束这次」时执行。
+         - 唯一编号字段：record.id；完成时间：record.endedAt；按顺序记录的每一掷：record.casts[]。
+         - 首掷笑筊、补问后圣筊的示例数据（字段与实际完全一致）：
+           {"id":"ask_1764835200000_k8m2p1","question":"明天上午去签合同顺利吗","followUp":"如果改约下午三点再签呢","followUpPhase":"done","casts":[{"a":true,"b":true,"kind":"xiao","time":1764835212400,"stage":"ask-first","question":"明天上午去签合同顺利吗"},{"a":true,"b":false,"kind":"sheng","time":1764835248900,"stage":"ask-followup","question":"如果改约下午三点再签呢"}],"ended":true,"endedAt":1764835248900}
+      2. 以后怎么进聊天：
+         - 由闲人机在发起问事时绑定角色与会话，不按结束时正在打开的聊天归属；
+         - 结束后按 record.id 去重，在原聊天插入一张「掷筊」记录卡，来源标为「掷筊」，
+           不伪装成用户消息或角色台词，也不默认把独立页面的旧记录批量导入聊天。
+      3. 以后怎么进记忆：
+         - 让现有记忆总结能读取该记录卡，按普通聊天的标准判断是否值得长期记；
+         - 需要记时保留问题原文（空则留空勿补猜）、结果、时间与来源；
+         - 笑筊不算同意，针对当下的结果不自动成为永久设定；不为此额外调用 AI，也不触发 AI 或字卡回复。
+    -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

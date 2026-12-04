@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background: #100e0b;
+    color: #f1dfc7;
+    font: 16px/1.55 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f3c687;
+    outline-offset: 4px;
+  }
+}
+
+.font-shrine-serif {
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+}
+
+.shrine-shell {
+  width: min(100%, 31rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-bottom: calc(1.55rem + env(safe-area-inset-bottom));
+  background: #1a1410;
+  border-inline: 1px solid #5c3d294f;
+  box-shadow: 0 0 80px #0007;
+}
+
+.chamber-bg {
+  position: relative;
+  padding: 1rem clamp(0.95rem, 5vw, 1.6rem) 0;
+  background:
+    linear-gradient(
+      180deg,
+      #0a0806e0 0%,
+      #100a06b3 34%,
+      #140a0350 55%,
+      transparent 70%,
+      #180f0880 96%,
+      #1a1410 100%
+    ),
+    url("./assets/images/chamber_bg.webp") center 60% / cover no-repeat;
+}
+
+.shrine-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid #d9a57958;
+  color: #d8b98b;
+  letter-spacing: 0.08em;
+}
+
+.shrine-diamond {
+  width: 0.55rem;
+  height: 0.55rem;
+  transform: rotate(45deg);
+  background: #a84936;
+  box-shadow: 0 0 0 1px #d08b57;
+}
+
+.shrine-stage {
+  height: clamp(11.6rem, 48vw, 15rem);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: visible;
+}
+
+.shrine-cups {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: end;
+  gap: clamp(0.45rem, 4vw, 1.2rem);
+  width: 100%;
+  margin-bottom: 1.3rem;
+  transform: translateY(-5.25rem);
+  perspective: 440px;
+  isolation: isolate;
+}
+
+.cup-sprite {
+  display: block;
+  position: relative;
+  width: clamp(6.4rem, 32vw, 9rem);
+  height: clamp(3.35rem, 16vw, 4.8rem);
+  filter: drop-shadow(0 9px 4px #0e0806e6);
+  transform: rotate(-17deg) translateY(4px);
+  transform-origin: 50% 72%;
+  background: url("./assets/images/jiaobei_cups.webp") right 51.5% / 200% auto no-repeat;
+  transition: opacity 0.08s linear;
+}
+
+.cup-sprite[data-face="flat"] {
+  background-position: left 51.5%;
+}
+
+.cup-sprite:nth-child(2) {
+  transform: rotate(19deg) translateY(-7px);
+  filter: drop-shadow(-3px 10px 4px #0e0806e6);
+}
+
+.shrine-primary-btn {
+  background: linear-gradient(165deg, #843f30, #663126);
+  border: 1px solid #ba7355;
+  color: #fff5e7;
+  box-shadow: inset 0 1px #e6a27454;
+}
+
+.shrine-secondary-btn {
+  background: #241a15;
+  border: 1px solid #9e6c4d;
+  color: #f3debf;
+}
+
+.flight-canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.lot-cylinder-wrap {
+  position: absolute;
+  right: clamp(-0.55rem, -0.4vw, 0.15rem);
+  top: clamp(-0.35rem, -0.5vw, 0.05rem);
+  width: clamp(5.5rem, 24.5vw, 6.9rem);
+  height: clamp(8.6rem, 38vw, 10.7rem);
+  z-index: 6;
+  pointer-events: none;
+  transform-origin: 50% 88%;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+
+.lot-cylinder-wrap.is-visible {
+  opacity: 1;
+}
+
+.lot-cylinder-wrap.is-shaking {
+  animation: lot-cylinder-rock 0.42s ease-in-out both;
+}
+
+@keyframes lot-cylinder-rock {
+  0% {
+    transform: rotate(0deg);
+  }
+  24% {
+    transform: rotate(-6deg) translateX(-1px);
+  }
+  48% {
+    transform: rotate(4.5deg) translateX(1px);
+  }
+  74% {
+    transform: rotate(-3deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.bamboo-slip-slot {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(0.12rem, 1vw, 0.28rem);
+  width: clamp(2.75rem, 11.2vw, 2.95rem);
+  height: clamp(6.65rem, 27.5vw, 7.25rem);
+  transform: translateX(-50%) rotate(-19deg);
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
